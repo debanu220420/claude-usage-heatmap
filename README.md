@@ -14,6 +14,23 @@ Two front ends ship in one package:
 | `claude-usage-heatmap` | 52-week grid in your terminal, or a standalone interactive HTML page |
 | `claude-usage-statusline` | One-line Claude Code status line: today's tokens, 7-day total, streak, 21-day sparkline |
 
+## Run it in Claude Code
+
+Open a local checkout of this repository in Claude Code with Python 3.9+ available.
+The bundled [project skill](.claude/skills/usage-heatmap/SKILL.md) runs directly from
+the checkout. Type one of these at the Claude Code prompt.
+
+| Command | Result |
+| --- | --- |
+| `/usage-heatmap` | Last 52 weeks of total tokens |
+| `/usage-heatmap 8` | Last 8 weeks of total tokens |
+| `/usage-heatmap 8 --metric cost` | Last 8 weeks of estimated cost |
+| `/usage-heatmap 8 --html` | Standalone HTML report for the last 8 weeks |
+
+If Claude Code prompts for permission, review and approve the bundled Python command.
+For use in other repositories, install the CLI below and copy [usage.md](usage.md)
+to `~/.claude/commands/usage-heatmap.md` (`%USERPROFILE%\.claude\commands` on Windows).
+
 ## Quick start
 
 Requires Python 3.9+ and local Claude Code transcripts. Install from a clone of this repo.
@@ -40,43 +57,6 @@ source .venv/bin/activate
 python -m pip install .
 claude-usage-heatmap --weeks 4
 ```
-
-### Run it inside Claude Code
-
-Copy `usage.md` from the clone into your personal Claude Code commands directory as
-`usage-heatmap.md`. This gives it the name `/usage-heatmap` and avoids a collision with
-Claude Code's built-in `/usage` command.
-
-**Windows Command Prompt**
-
-```bat
-if not exist "%USERPROFILE%\.claude\commands" mkdir "%USERPROFILE%\.claude\commands"
-copy usage.md "%USERPROFILE%\.claude\commands\usage-heatmap.md"
-```
-
-**macOS or Linux**
-
-```bash
-mkdir -p "$HOME/.claude/commands"
-cp usage.md "$HOME/.claude/commands/usage-heatmap.md"
-```
-
-These examples use the default Claude Code config directory. If you set
-`CLAUDE_CONFIG_DIR`, use its `commands` subdirectory.
-
-Start a new Claude Code session from the same terminal so it can find
-`claude-usage-heatmap` on `PATH`. At the Claude Code prompt, try:
-
-| Command | Result |
-| --- | --- |
-| `/usage-heatmap` | Last 52 weeks of total tokens |
-| `/usage-heatmap 8` | Last 8 weeks of total tokens |
-| `/usage-heatmap 8 --metric cost` | Last 8 weeks of estimated cost |
-
-If Claude Code prompts for permission, review the heatmap command and approve it to run.
-If the slash command is missing, verify the filename and start a new session. If
-`claude-usage-heatmap` is missing, activate the virtual environment again before starting
-Claude Code.
 
 ## CLI reference
 
