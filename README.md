@@ -1,5 +1,7 @@
 # claude-usage-heatmap
 
+<img src="docs/images/claude-usage-heatmap-logo.png" alt="Claude Usage Heatmap logo" width="88" height="88">
+
 GitHub-style contribution grid for your **Claude Code** usage, rendered straight from the
 transcripts already on your disk. No account, no API key, no network calls.
 
