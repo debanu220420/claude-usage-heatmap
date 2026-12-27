@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-usage-heatmap"
+version = "1.0.0"
+description = "GitHub-style contribution heatmap for Claude Code usage, straight from your local transcripts"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Anand" }]
+keywords = ["claude-code", "usage", "heatmap", "tokens", "cli", "statusline", "analytics"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/debanu220420/claude-usage-heatmap"
+Issues = "https://github.com/debanu220420/claude-usage-heatmap/issues"
+
+[project.scripts]
+claude-usage-heatmap = "claude_usage_heatmap.heatmap:main"
+claude-usage-statusline = "claude_usage_heatmap.statusline:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,52 @@
+name: Bug report
+description: Something renders wrong, crashes, or reads the wrong data
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste transcript lines.** They contain prompts, paths, and source code.
+        A description of the record shape is enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The output you got, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact command lines, in order.
+      placeholder: |
+        pip install -e ".[dev]"
+        claude-usage-heatmap --weeks 8 --metric cost
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `claude-usage-heatmap --version`
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python and OS
+      placeholder: Python 3.12.4 on Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: config
+    attributes:
+      label: Is CLAUDE_CONFIG_DIR set?
+      options: ["No", "Yes", "Not sure"]
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Terminal, shell, colour support, or a screenshot of the grid.

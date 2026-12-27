@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a metric, renderer, or flag
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to see?
+      description: Describe the question about your usage the tool cannot answer today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed shape
+      description: A flag, metric name, or output format. Rough is fine.
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      description: This project keeps a narrow surface on purpose.
+      options:
+        - label: Works with the standard library only (no new runtime dependency)
+          required: true
+        - label: Stays offline (no network calls, no telemetry)
+          required: true
+        - label: Keeps transcript files read-only
+          required: true
