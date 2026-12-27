@@ -3,7 +3,7 @@
 <img src="docs/images/claude-usage-heatmap-logo.png" alt="Claude Usage Heatmap logo" width="88" height="88">
 
 GitHub-style contribution grid for your **Claude Code** usage, rendered straight from the
-transcripts already on your disk. No account, no API key, no network calls.
+transcripts already on your disk. The standalone CLI runs offline.
 
 ![A 52-week Claude Code token usage heatmap with activity levels and usage totals, generated from synthetic data](docs/images/heatmap-preview.png)
 
@@ -14,27 +14,71 @@ Two front ends ship in one package:
 | `claude-usage-heatmap` | 52-week grid in your terminal, or a standalone interactive HTML page |
 | `claude-usage-statusline` | One-line Claude Code status line: today's tokens, 7-day total, streak, 21-day sparkline |
 
-## Install
+## Quick start
 
-Requires Python 3.9+. No runtime dependencies.
-
-```bash
-pip install .
-```
-
-Per-user install if your system Python is managed:
+Requires Python 3.9+ and local Claude Code transcripts. Install from a clone of this repo.
 
 ```bash
-pip install --user .
+git clone https://github.com/debanu220420/claude-usage-heatmap.git
+cd claude-usage-heatmap
 ```
 
-For development (adds `pytest`):
+**Windows Command Prompt**
+
+```bat
+py -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install .
+claude-usage-heatmap --weeks 4
+```
+
+**macOS or Linux**
 
 ```bash
-pip install -e ".[dev]"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+claude-usage-heatmap --weeks 4
 ```
 
-## Usage
+### Run it inside Claude Code
+
+Copy `usage.md` from the clone into your personal Claude Code commands directory as
+`usage-heatmap.md`. This gives it the name `/usage-heatmap` and avoids a collision with
+Claude Code's built-in `/usage` command.
+
+**Windows Command Prompt**
+
+```bat
+if not exist "%USERPROFILE%\.claude\commands" mkdir "%USERPROFILE%\.claude\commands"
+copy usage.md "%USERPROFILE%\.claude\commands\usage-heatmap.md"
+```
+
+**macOS or Linux**
+
+```bash
+mkdir -p "$HOME/.claude/commands"
+cp usage.md "$HOME/.claude/commands/usage-heatmap.md"
+```
+
+These examples use the default Claude Code config directory. If you set
+`CLAUDE_CONFIG_DIR`, use its `commands` subdirectory.
+
+Start a new Claude Code session from the same terminal so it can find
+`claude-usage-heatmap` on `PATH`. At the Claude Code prompt, try:
+
+| Command | Result |
+| --- | --- |
+| `/usage-heatmap` | Last 52 weeks of total tokens |
+| `/usage-heatmap 8` | Last 8 weeks of total tokens |
+| `/usage-heatmap 8 --metric cost` | Last 8 weeks of estimated cost |
+
+If Claude Code prompts for permission, review the heatmap command and approve it to run.
+If the slash command is missing, verify the filename and start a new session. If
+`claude-usage-heatmap` is missing, activate the virtual environment again before starting
+Claude Code.
+
+## CLI reference
 
 ```bash
 claude-usage-heatmap                      # last 52 weeks by tokens
